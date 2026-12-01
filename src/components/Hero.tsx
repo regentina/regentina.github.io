@@ -33,9 +33,9 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick, onExploreClick }) =>
           {/* Subtle Metadata Label */}
           <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-zinc-400 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-[#E5D5C5]" />
-            <span>Senior SEO &amp; GEO Strategist</span>
+            <span>Content &amp; Editorial Writer</span>
             <span className="text-zinc-600">/</span>
-            <span>+5 Years of Authority</span>
+            <span>5 Years in SEO Content</span>
           </div>
 
           {/* Massive Editorial Headline */}
@@ -46,7 +46,7 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick, onExploreClick }) =>
 
           {/* Subtitle / Positioning Statement */}
           <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed max-w-xl mb-10">
-            Driving organic search dominance across traditional algorithms and generative answer engines (<span className="text-white font-medium">ChatGPT, Perplexity &amp; Google AI Overviews</span>). Combining sub-second WordPress execution with bespoke AI prompt engineering and hospitality-driven storytelling.
+            I write and edit <span className="text-white font-medium">SEO articles, website copy and travel stories</span> that rank on Google and read like a person wrote them. Five years writing for a digital agency in WordPress, plus 23 long-form travel guides on LocallyTrip.
           </p>
 
           {/* Minimal Action Row */}
@@ -63,7 +63,7 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick, onExploreClick }) =>
               onClick={onExploreClick}
               className="px-6 py-3.5 text-zinc-400 hover:text-white font-mono text-xs uppercase tracking-widest transition-colors cursor-pointer flex items-center gap-2"
             >
-              <span>Read Manifesto</span>
+              <span>About Me</span>
               <ArrowDown className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -86,7 +86,7 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick, onExploreClick }) =>
                     target.src = '/me.jpg';
                   }
                 }}
-                alt="Rory Regentina — Senior SEO & GEO Strategist"
+                alt="Rory Regentina, Content & Editorial Writer"
                 className="w-full h-full object-cover portrait-editorial-mask filter grayscale contrast-[1.08] brightness-[0.92]"
                 loading="eager"
               />
@@ -109,7 +109,7 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick, onExploreClick }) =>
 
       {/* Floating Scroll Cue */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-500 pointer-events-none">
-        <span>Scroll to Explore Curtain</span>
+        <span>Scroll</span>
         <ArrowDown className="w-3 h-3 animate-bounce" />
       </div>
     </section>

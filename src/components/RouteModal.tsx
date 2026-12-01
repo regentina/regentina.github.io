@@ -59,7 +59,7 @@ export const RouteModal: React.FC<RouteModalProps> = ({ route, onClose }) => {
           {/* E-E-A-T Signal */}
           <div className="mb-8 p-5 rounded-2xl bg-[#161616] border border-white/5 space-y-2">
             <div className="text-[11px] font-mono uppercase tracking-widest text-[#E5D5C5]">
-              Verified E-E-A-T Experience Signal:
+              From the Field:
             </div>
             <div className="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed">
               {route.eeatSignal}

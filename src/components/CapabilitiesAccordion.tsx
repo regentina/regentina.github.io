@@ -22,10 +22,10 @@ export const CapabilitiesAccordion: React.FC = () => {
 
         <div className="max-w-3xl mb-16">
           <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl text-white font-light leading-tight mb-4">
-            Four Strategic Pillars for Algorithmic &amp; Human Authority.
+            What I Can Do for Your Team.
           </h2>
           <p className="text-zinc-400 font-light text-base leading-relaxed">
-            Minimal friction. Clean semantic markup. Proven workflows tested across high-velocity agency production and independent international publications.
+            Skills built over five years of agency work and independent travel writing.
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export const CapabilitiesAccordion: React.FC = () => {
 
                         <div className="lg:col-span-7">
                           <div className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-4">
-                            Operational Execution:
+                            What That Looks Like:
                           </div>
                           <ul className="space-y-3">
                             {item.details.map((detail, dIdx) => (

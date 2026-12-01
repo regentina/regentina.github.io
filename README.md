@@ -1,5 +1,5 @@
 # Rory Regentina — Dark Editorial Portfolio
-> **Senior SEO & GEO Strategist, AI Content Operations Architect & Level 7 LocallyTrip Storyteller**  
+> **Content & Editorial Writer | SEO Articles, Website Copy & Travel Storytelling**  
 > Live at: [https://regentina.github.io](https://regentina.github.io)
 
 An ultra-elegant, quiet-luxury **Dark Editorial Personal Portfolio** built with **React 19, TypeScript, Tailwind CSS, and Framer Motion**, deployed via **Vite + GitHub Actions** to GitHub Pages (`regentina.github.io`).
@@ -25,12 +25,12 @@ An ultra-elegant, quiet-luxury **Dark Editorial Personal Portfolio** built with 
 2. **Seamless Portrait Integration (`me.jpg`):**
    - The personal portrait dissolves naturally into the `#060606` canvas using CSS gradient masks (`portrait-editorial-mask`), creating a dramatic studio look without glowing boxes or card borders.
 3. **Editorial Metrics Strip (Clean Hairline Grid):**
-   - Minimalist 4-column hairline grid: `5+ Yrs` (Search Visibility), `100/100` (Google PageSpeed), `-35%` (AI Draft Turnaround), and `LV 7 • 5,425 XP` (LocallyTrip Host).
+   - Minimalist 4-column hairline grid: `5 Yrs` (SEO Content Writing), `~40%` (Organic Growth), `23` (Long-Form Guides), and `14` (Online Itineraries).
 4. **Interactive Capabilities Accordion:**
    - Sleek full-width rows with hairline borders (`border-white/10`) and right arrows that smoothly expand on click/hover with white-on-black active inversion:
-     - *01 / Modern Search (SEO, AEO & GEO)*
-     - *02 / Technical & CMS Optimization*
-     - *03 / AI Content Operations*
+     - *01 / SEO Content Writing*
+     - *02 / WordPress & Elementor*
+     - *03 / AI Draft Editing*
      - *04 / Travel & Hospitality Storytelling*
 5. **Sticky Stacking Overlay Cards:**
    - A vertical Sticky Stacking Card sequence (`sticky top-24` with incremental offsets) where each Southeast Asia route card physically glides **OVER** the previous card as the user scrolls down.

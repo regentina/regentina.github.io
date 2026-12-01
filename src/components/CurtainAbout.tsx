@@ -11,8 +11,8 @@ export const CurtainAbout: React.FC = () => {
         
         {/* Section Metadata Header */}
         <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 pb-8 hairline-border-b mb-16">
-          <span>01 / Manifesto &amp; Performance</span>
-          <span>Search Architecture</span>
+          <span>01 / About</span>
+          <span>How I Work</span>
         </div>
 
         {/* Narrative Grid */}
@@ -20,21 +20,21 @@ export const CurtainAbout: React.FC = () => {
           
           <div className="lg:col-span-4">
             <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl text-white font-light leading-tight">
-              A Quiet Obsession with Precision &amp; Human Cadence.
+              Writing That Ranks and Still Sounds Human.
             </h2>
           </div>
 
           <div className="lg:col-span-8 space-y-6 text-zinc-300 font-light text-base sm:text-lg leading-relaxed">
             <p>
-              I operate at the intersection of technical search architecture and narrative journalism. As search evolves beyond the ten blue links toward generative answer engines (AEO/GEO), visibility belongs to brands that combine flawless engineering with verified, real-world human experience.
+              Search has changed. People now get answers from Google, ChatGPT and Perplexity, not just from a list of links. What still earns the click is the same as ever: content that answers the question clearly and comes from someone who has actually done the thing.
             </p>
             <p>
-              My background in Hotel Management at <span className="text-white font-normal">STIEPAR YAPARI AKTRIPA</span> gave me an unfair advantage in digital architecture: the concierge mindset. In hospitality, luxury is anticipating guest desire before they speak. In modern search, it is structuring content so readers find direct answers effortlessly, reducing cognitive friction and triggering high-confidence citations across ChatGPT, Perplexity, and Google AI Overviews.
+              I studied hotel management at <span className="text-white font-normal">STIEPAR YAPARI AKTRIPA</span>, and it shaped how I write. In a good hotel, you think about what a guest needs before they ask. In a good article, you answer the reader's next question before they have to go looking for it.
             </p>
-            <div className="pt-4 flex items-center gap-6 text-xs font-mono uppercase tracking-widest text-zinc-400">
+            <div className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono uppercase tracking-widest text-zinc-400">
               <span>● Async-First Workflow</span>
-              <span>● Sub-Second LCP Execution</span>
-              <span>● Zero Technical Debt</span>
+              <span>● WordPress &amp; Elementor</span>
+              <span>● Fact-Checked Drafts</span>
             </div>
           </div>
 
@@ -43,7 +43,7 @@ export const CurtainAbout: React.FC = () => {
         {/* Editorial Metrics Strip (Clean Hairline Grid) */}
         <div>
           <div className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-6">
-            Verified Benchmarks
+            At a Glance
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 border border-white/10 divide-y divide-x divide-white/10 bg-[#121212]/50">

@@ -8,8 +8,8 @@ export const HospitalityExperience: React.FC = () => {
         
         {/* Section Header */}
         <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 pb-8 hairline-border-b mb-12">
-          <span>04 / Foundation &amp; Trajectory</span>
-          <span>Career Milestones</span>
+          <span>04 / Experience</span>
+          <span>Work &amp; Education</span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -17,7 +17,7 @@ export const HospitalityExperience: React.FC = () => {
           {/* Left Column: Hospitality Foundation (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
             <div className="text-xs font-mono uppercase tracking-widest text-[#E5D5C5]">
-              Academic Foundation
+              Education
             </div>
             <h3 className="font-editorial text-3xl sm:text-4xl text-white font-light leading-tight">
               {PORTFOLIO_DATA.hospitality.institution}

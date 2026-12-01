@@ -13,7 +13,7 @@ export const StickyStackingRoutes: React.FC<StickyStackingRoutesProps> = ({ onSe
         
         {/* Section Header */}
         <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 pb-8 hairline-border-b mb-12">
-          <span>03 / Experiential E-E-A-T</span>
+          <span>03 / Travel Writing</span>
           <span>Southeast Asia Stories</span>
         </div>
 
@@ -22,7 +22,7 @@ export const StickyStackingRoutes: React.FC<StickyStackingRoutesProps> = ({ onSe
             Fieldwork Across Southeast Asia.
           </h2>
           <p className="text-zinc-400 font-light text-base leading-relaxed">
-            Real search experience signals require boots on the ground. Six published itineraries for LocallyTrip documenting local heritage, high-altitude terrain, and street food masters.
+            Six pieces from my LocallyTrip work, written from my own trips: local heritage, highland terrain and street food.
           </p>
         </div>
 
@@ -75,7 +75,7 @@ export const StickyStackingRoutes: React.FC<StickyStackingRoutesProps> = ({ onSe
 
                     <div className="p-5 rounded-2xl bg-[#161616] border border-white/5 space-y-2">
                       <div className="text-[11px] font-mono uppercase tracking-widest text-[#E5D5C5]">
-                        Verified E-E-A-T Signal:
+                        From the Field:
                       </div>
                       <div className="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed">
                         {route.eeatSignal}

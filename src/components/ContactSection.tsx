@@ -27,11 +27,11 @@ export const ContactSection: React.FC = () => {
           
           <div className="lg:col-span-6 space-y-6">
             <h2 className="font-editorial text-4xl sm:text-5xl lg:text-6xl text-white font-light leading-[1.05]">
-              Let's Engineer Something <br />
-              <span className="italic font-light text-[#E5D5C5]">Definitive.</span>
+              Let's Work <br />
+              <span className="italic font-light text-[#E5D5C5]">Together.</span>
             </h2>
             <p className="text-zinc-400 font-light text-base sm:text-lg leading-relaxed max-w-lg">
-              Available for asynchronous strategic engagements, AEO/GEO entity architecture, 100/100 Core Web Vitals optimization, and experiential Southeast Asia travel editorial.
+              Open to remote content writer, editorial writer and SEO content roles, full-time, part-time or long-term contract. Send me your topic or a link to your site, and I'll tell you how I'd approach it.
             </p>
             <div className="pt-2 text-xs font-mono uppercase tracking-widest text-zinc-500">
               Location: Indonesia (UTC+7) • Global Asynchronous Rhythm
@@ -131,7 +131,7 @@ export const ContactSection: React.FC = () => {
                     LocallyTrip
                   </div>
                   <div className="text-[10px] font-mono text-zinc-500 group-hover:text-black/70 mt-0.5 sm:mt-1">
-                    LV 7 Specialist
+                    Travel Writing
                   </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-black sm:hidden" />
@@ -148,7 +148,7 @@ export const ContactSection: React.FC = () => {
                     Upwork
                   </div>
                   <div className="text-[10px] font-mono text-zinc-500 group-hover:text-black/70 mt-0.5 sm:mt-1">
-                    Top Rated
+                    Hire Me
                   </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-black sm:hidden" />

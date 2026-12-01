@@ -24,8 +24,8 @@ export interface CapabilityItem {
 export const PORTFOLIO_DATA = {
   profile: {
     name: "Rory Regentina",
-    headline: "Senior SEO & GEO Strategist",
-    subheadline: "AI Content Operations & Travel Storyteller",
+    headline: "Content & Editorial Writer",
+    subheadline: "SEO Articles, Website Copy & Travel Storytelling",
     location: "Indonesia",
     timezone: "UTC+7, Async-First Worldwide",
     email: "rygentina@gmail.com",
@@ -33,31 +33,31 @@ export const PORTFOLIO_DATA = {
     whatsappLink: "https://wa.me/6281122833696",
     links: {
       linkedin: "https://www.linkedin.com/in/regentina",
-      upwork: "https://www.upwork.com/freelancers/regentina",
+      upwork: "https://www.upwork.com/freelancers/~01cff95cec84e330e5",
       locallytrip: "https://locallytrip.com/en/users/regentina"
     }
   },
 
   metrics: [
     {
-      value: "5+ Yrs",
-      label: "Search Visibility",
-      description: "From technical SEO to Generative Engine Optimization (AEO/GEO)."
+      value: "5 Yrs",
+      label: "SEO Content Writing",
+      description: "Articles and website copy, written and published in WordPress with Elementor."
     },
     {
-      value: "100/100",
-      label: "Google PageSpeed",
-      description: "Consistently delivered with clean semantic H1–H3 architecture."
+      value: "~40%",
+      label: "Organic Growth",
+      description: "Typical organic traffic growth on new agency sites within three months."
     },
     {
-      value: "-35%",
-      label: "Draft Turnaround",
-      description: "Proprietary AI prompt workflows & structured citation outlines."
+      value: "23",
+      label: "Long-Form Guides",
+      description: "Experience-led travel guides published on LocallyTrip."
     },
     {
-      value: "LV 7 • 5,425 XP",
-      label: "LocallyTrip Creator",
-      description: "14 Tours Hosted • 23 Published Stories • 22 Five-Star Reviews."
+      value: "14",
+      label: "Online Itineraries",
+      description: "Trip plans that guide travelers online, built from my own trips."
     }
   ],
 
@@ -65,58 +65,58 @@ export const PORTFOLIO_DATA = {
     {
       id: "modern-search",
       number: "01",
-      title: "Modern Search (SEO, AEO & GEO)",
-      category: "Answer Engine Architecture",
-      summary: "Structuring brand entities and content so conversational AI engines cite your domain as the primary canonical source.",
+      title: "SEO Content Writing",
+      category: "Articles & Website Copy",
+      summary: "Articles and web pages built around what readers actually search for, written so they rank and still read like a person wrote them.",
       details: [
-        "Entity mapping & conversational query targeting for ChatGPT, Perplexity & AI Overviews",
-        "Semantic DOM structuring with strict H1–H3 hierarchy and Schema.org JSON-LD",
-        "E-E-A-T compliance modeling and search intent gap analysis",
-        "Internal linking cluster silos that protect topical authority"
+        "Keyword and search intent research before the first draft",
+        "Clean H1 to H3 structure, metadata and internal links",
+        "Answer-first sections with schema-ready headings for AI search features",
+        "Home, about, service and landing page copy"
       ],
-      deliverable: "Deterministic Answer Engine Citations & Knowledge Graph Alignment"
+      deliverable: "Publish-ready pages, from brief to final copy"
     },
     {
       id: "tech-cms",
       number: "02",
-      title: "Technical & CMS Optimization",
-      category: "Core Web Vitals & Speed",
-      summary: "High-velocity web execution delivering flawless 100/100 PageSpeed scores with zero layout shift or visual compromise.",
+      title: "WordPress & Elementor",
+      category: "Publishing",
+      summary: "I don't hand over a document and disappear. I can format, build and publish the page myself.",
       details: [
-        "WordPress & Elementor Pro custom architecture with sub-second LCP",
-        "Yoast SEO optimization & technical indexing blocker resolution",
-        "High-velocity deployment: up to 2 complete 13-page websites launched per day",
-        "Comprehensive content decay audits and crawl budget preservation"
+        "Content entry in WordPress with Elementor: headings, images and layout",
+        "On-page SEO in Yoast: titles, meta descriptions and internal links",
+        "Tracking results in Google Search Console, GA4, Semrush and Ahrefs",
+        "Adapting each site's content to its local market and language"
       ],
-      deliverable: "100/100 Core Web Vitals & High-Velocity Deployment Pipelines"
+      deliverable: "Pages that go live ready, not drafts waiting for someone else"
     },
     {
       id: "ai-ops",
       number: "03",
-      title: "AI Content Operations",
-      category: "Scalable Editorial Engines",
-      summary: "Custom prompt engineering workflows coupled with rigorous human-in-the-loop editorial quality assurance.",
+      title: "AI Draft Editing",
+      category: "Human Editorial Review",
+      summary: "I use AI for speed and my own judgment for everything that matters.",
       details: [
-        "Multi-step prompt chains for deep subject-matter research and AEO-ready outlines",
-        "AI output humanization: eliminating robotic cadence while preserving brand voice",
-        "35% reduction in initial draft production turnaround time",
-        "Fact-checking protocols that eliminate hallucinations and protect editorial integrity"
+        "Building the prompts that produce usable first drafts",
+        "Fact-checking every claim before it goes out",
+        "Cutting generic lines and robotic rhythm",
+        "Matching each brand's voice across formats"
       ],
-      deliverable: "Scalable Content Workflows with Strict Human Editorial QA"
+      deliverable: "AI-assisted drafts that don't read like AI"
     },
     {
       id: "hospitality-storytelling",
       number: "04",
       title: "Travel & Hospitality Storytelling",
-      category: "Experiential Retention",
-      summary: "Infusing sensory narrative depth, real-world field observation, and hospitality empathy into travel guides and lifestyle publications.",
+      category: "Experience-Led Writing",
+      summary: "Travel guides written from my own trips, with the eye for guest needs I picked up studying hotel management.",
       details: [
-        "First-hand boots-on-the-ground research across Vietnam, Indonesia, Thailand & Malaysia",
-        "Concierge-inspired user journeys informed by Hotel Management education (STIEPAR)",
-        "Sensory copywriting that turns search intent into high-retention dwell time",
-        "Indonesian market localization & global English publication standards"
+        "First-hand trips across Indonesia, Vietnam, Thailand and Malaysia",
+        "Practical structure: when to go, how to get there, what to expect",
+        "English and Indonesian content, localized for each audience",
+        "Bachelor's degree in Hotel Management (STIEPAR YAPARI AKTRIPA)"
       ],
-      deliverable: "High-Dwell-Time Editorial That Resonates with Humans & Algorithms"
+      deliverable: "Travel content readers can actually plan a trip with"
     }
   ] as CapabilityItem[],
 
@@ -133,8 +133,7 @@ export const PORTFOLIO_DATA = {
       eeatSignal: "First-hand navigation of eco-tender routes & dawn acoustic field notes.",
       takeaways: [
         "Avoiding tourist-crowded cruise docks through private early tenders",
-        "Dawn acoustic meditation on limestone karst cavern shelves",
-        "Conversational long-tail query optimization for luxury eco-cruises"
+        "Dawn acoustic meditation on limestone karst cavern shelves"
       ]
     },
     {
@@ -149,8 +148,7 @@ export const PORTFOLIO_DATA = {
       eeatSignal: "High-altitude microclimate terrain notes & unscripted Sundanese dialogue.",
       takeaways: [
         "Walking 1,800m wooden sky-bridges before morning visitors arrive",
-        "Generational tea farmer dialogue documenting West Java heritage",
-        "Highland ecotourism entity mapping linked to sustainable travel queries"
+        "Generational tea farmer dialogue documenting West Java heritage"
       ]
     },
     {
@@ -181,8 +179,7 @@ export const PORTFOLIO_DATA = {
       eeatSignal: "Botanical taxonomy of 8 indigenous spice pastes & unmapped GPS coordinates.",
       takeaways: [
         "Deconstructing 8 indigenous spice pastes and regional medicinal origins",
-        "Direct access to warungs untouched by social media hype",
-        "Sensory copywriting that retains readers and converts search intent"
+        "Direct access to warungs untouched by social media hype"
       ]
     },
     {
@@ -197,8 +194,7 @@ export const PORTFOLIO_DATA = {
       eeatSignal: "Behind-the-burner artisan interviews & historic shophouse heritage review.",
       takeaways: [
         "Decoding charcoal heat control with 60-year-old street masters",
-        "Navigating sweet, salty, sour, and spicy quadrants across Bangkok",
-        "AEO Snippet Architecture: Ingredient glance cards optimized for AI citations"
+        "Navigating sweet, salty, sour, and spicy quadrants across Bangkok"
       ]
     },
     {
@@ -213,34 +209,33 @@ export const PORTFOLIO_DATA = {
       eeatSignal: "Peranakan culinary preservation & UNESCO heritage stall documentation.",
       takeaways: [
         "Duck egg vs chicken egg wok thermodynamics in char kway teow",
-        "Kopitiam ordering culture decoded for international visitors",
-        "E-E-A-T visual documentation of heritage food artisans"
+        "Kopitiam ordering culture decoded for international visitors"
       ]
     }
   ] as RouteCard[],
 
   experiences: [
     {
-      role: "AI Content Strategist & Travel Storyteller",
-      company: "LocallyTrip (Independent Contractor)",
+      role: "Travel Writer & SEO Storyteller",
+      company: "LocallyTrip (Freelance)",
       period: "June 2025 – Present",
-      status: "Level 7 Journey Specialist • 5,425 XP",
+      status: "Level 7 contributor",
       achievements: [
-        "Achieved top-tier Level 7 creator status through experience-led guides and itineraries across Southeast Asia built on real-world E-E-A-T signals.",
-        "Built proprietary AI prompt frameworks for destination research and structured AEO-ready outlines, cutting drafting turnaround by 35% while preserving editorial depth.",
-        "Applied human-in-the-loop editing to eliminate robotic phrasing, connecting emotionally with global travelers and meeting AI search citation standards.",
-        "Hosted 14 community tours, published 23 long-form stories, and maintained 22 five-star guest reviews."
+        "Published 23 long-form travel guides and 14 online itineraries, all based on my own trips.",
+        "Structured each guide around the practical questions travelers ask: when to go, how to get there and what to expect.",
+        "Used AI for research and outlines, then edited every draft by hand for accuracy and voice."
       ]
     },
     {
-      role: "Senior SEO Specialist",
-      company: "Velhive Agency (Full-time)",
+      role: "Senior Content Writer & AI Prompt Specialist",
+      company: "Velhive, a digital agency (Full-time)",
       period: "September 2021 – October 2026",
-      status: "5+ Years Tenure",
+      status: "5 years",
       achievements: [
-        "Directed end-to-end website content production, launching up to 2 complete websites per day from blank installations to 13 fully published pages (10 Elementor Pro landing pages + 3 long-form SEO articles per site).",
-        "Optimized site architecture, Yoast SEO, and technical performance on WordPress & Elementor Pro, consistently hitting 100/100 Google PageSpeed scores with strict H1–H3 hierarchy.",
-        "Scaled content workflows combining AI research with human editorial guidelines to grow organic visibility across multi-industry clients without compromising brand voice."
+        "Wrote client websites and published them myself in WordPress with Elementor, adapting the content to each local market.",
+        "Organic traffic on new sites typically grew around 40% within three months.",
+        "Handled keyword mapping, search intent and on-page SEO in Yoast, and tracked results in Google Search Console, GA4, Semrush and Ahrefs.",
+        "Built the AI prompts for first drafts, then edited every draft for accuracy, tone and local fit."
       ]
     }
   ],
@@ -248,7 +243,6 @@ export const PORTFOLIO_DATA = {
   hospitality: {
     institution: "STIEPAR YAPARI AKTRIPA",
     degree: "Bachelor's Degree in Hotel Management",
-    thesis: "Anticipating Guest Needs in Digital Architecture",
-    description: "In luxury hotel management, five-star service is defined by resolving what a guest desires before they speak. Applied to search architecture, we craft frictionless user journeys where cognitive strain drops to zero, bounce rates disappear, and AI engines cite our content as the definitive authority."
+    description: "Hotel management taught me to think about what a guest needs before they ask. I bring the same habit to writing: answer the reader's next question before they have to go looking for it."
   }
 };

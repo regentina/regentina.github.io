@@ -40,6 +40,145 @@
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* Editorial Markdown Prose Styling */
+.editorial-prose {
+  color: #d4d4d8;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  font-weight: 300;
+}
+
+.editorial-prose h1,
+.editorial-prose h2,
+.editorial-prose h3,
+.editorial-prose h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #ffffff;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+  line-height: 1.18;
+}
+
+.editorial-prose h1 {
+  font-size: 2.25rem;
+}
+
+.editorial-prose h2 {
+  font-size: 1.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.editorial-prose h3 {
+  font-size: 1.45rem;
+  color: #e5d5c5;
+}
+
+.editorial-prose p {
+  margin-bottom: 1.35rem;
+}
+
+.editorial-prose strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.editorial-prose em {
+  color: #e5d5c5;
+}
+
+.editorial-prose a {
+  color: #e5d5c5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(229, 213, 197, 0.35);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.editorial-prose a:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin: 1.25rem 0 1.5rem 1.35rem;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.55rem;
+  padding-left: 0.25rem;
+}
+
+.editorial-prose li::marker {
+  color: #e5d5c5;
+}
+
+.editorial-prose blockquote {
+  margin: 2rem 0;
+  padding: 1rem 1.5rem;
+  border-left: 2px solid #e5d5c5;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 0 0.75rem 0.75rem 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: #f4f4f5;
+}
+
+.editorial-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.editorial-prose code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85em;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e5d5c5;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.35rem;
+}
+
+.editorial-prose pre {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.9rem;
+  overflow-x: auto;
+}
+
+.editorial-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: #d4d4d8;
+  font-size: 0.875rem;
+}
+
+.editorial-prose hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.editorial-prose img {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 1.75rem 0;
+}
+
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

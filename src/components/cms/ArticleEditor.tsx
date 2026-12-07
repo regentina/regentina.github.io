@@ -7,19 +7,24 @@ import {
   FolderPlus,
   Heading2,
   Heading3,
+  ImagePlus,
   Italic,
   Link2,
   List,
+  Loader2,
   Quote,
+  RefreshCw,
   Save,
   Send,
   Sparkles,
+  Trash2,
 } from 'lucide-react';
 import {
   estimateReadingTime,
   generateSlug,
   renderMarkdownToHtml,
 } from '../../lib/markdown';
+import { uploadArticleCoverImage } from '../../lib/articleService';
 import { Article, ArticleInput, ArticleStatus, Category } from '../../types/article';
 
 interface ArticleEditorProps {
@@ -54,6 +59,9 @@ export const ArticleEditor: React.FC<ArticleEditorProps> = ({
   const [coverImage, setCoverImage] = useState<string>(
     initialArticle?.cover_image || ''
   );
+  const [uploadingImage, setUploadingImage] = useState<boolean>(false);
+  const [imageDragActive, setImageDragActive] = useState<boolean>(false);
+  const [imageError, setImageError] = useState<string | null>(null);
   const [excerpt, setExcerpt] = useState<string>(initialArticle?.excerpt || '');
   const [content, setContent] = useState<string>(initialArticle?.content || '');
   const [seoTitle, setSeoTitle] = useState<string>(
@@ -68,6 +76,27 @@ export const ArticleEditor: React.FC<ArticleEditorProps> = ({
   const [viewMode, setViewMode] = useState<'write' | 'split' | 'preview'>('split');
   const [saving, setSaving] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleCoverFile = async (file: File | undefined | null) => {
+    if (!file || uploadingImage) return;
+    setImageError(null);
+    try {
+      setUploadingImage(true);
+      const publicUrl = await uploadArticleCoverImage(file);
+      setCoverImage(publicUrl);
+    } catch (err) {
+      setImageError(
+        err instanceof Error ? err.message : 'Failed to upload cover image.'
+      );
+    } finally {
+      setUploadingImage(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+    }
+  };
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -174,7 +203,7 @@ export const ArticleEditor: React.FC<ArticleEditorProps> = ({
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            disabled={saving}
+            disabled={saving || uploadingImage}
             onClick={() => submitWithStatus('draft')}
             className="px-4 py-2.5 rounded-full border border-white/20 text-xs font-mono uppercase tracking-widest text-white hover:bg-white/10 transition-colors inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
           >
@@ -184,7 +213,7 @@ export const ArticleEditor: React.FC<ArticleEditorProps> = ({
 
           <button
             type="button"
-            disabled={saving}
+            disabled={saving || uploadingImage}
             onClick={() => submitWithStatus('published')}
             className="px-5 py-2.5 rounded-full bg-white text-black text-xs font-mono uppercase tracking-widest hover:bg-[#E5D5C5] transition-colors inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
           >
@@ -337,15 +366,114 @@ export const ArticleEditor: React.FC<ArticleEditorProps> = ({
 
           <div>
             <label className="block text-[11px] font-mono uppercase tracking-widest text-zinc-500 mb-2">
-              Cover Image URL (optional)
+              Cover Image (Optional)
             </label>
+
             <input
-              type="url"
-              value={coverImage}
-              onChange={(e) => setCoverImage(e.target.value)}
-              placeholder="https://images.unsplash.com/..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#060606] border border-white/10 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#E5D5C5]/60"
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+              onChange={(e) => handleCoverFile(e.target.files?.[0])}
+              className="hidden"
             />
+
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                if (!uploadingImage) setImageDragActive(true);
+              }}
+              onDragEnter={(e) => {
+                e.preventDefault();
+                if (!uploadingImage) setImageDragActive(true);
+              }}
+              onDragLeave={(e) => {
+                e.preventDefault();
+                setImageDragActive(false);
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                setImageDragActive(false);
+                void handleCoverFile(e.dataTransfer.files?.[0]);
+              }}
+              className={`rounded-2xl transition-all overflow-hidden ${
+                imageDragActive
+                  ? 'border border-[#E5D5C5] bg-[#E5D5C5]/5'
+                  : coverImage
+                  ? 'border border-white/10 bg-[#060606]'
+                  : 'border border-dashed border-white/15 bg-[#060606] hover:border-[#E5D5C5]/50'
+              }`}
+            >
+              {uploadingImage ? (
+                <div className="py-8 px-4 flex flex-col items-center justify-center text-center gap-2.5">
+                  <Loader2 className="w-5 h-5 text-[#E5D5C5] animate-spin" />
+                  <div className="text-xs font-mono uppercase tracking-widest text-white">
+                    Uploading Image...
+                  </div>
+                  <div className="text-[10px] font-mono text-zinc-500">
+                    Saving to Supabase Storage
+                  </div>
+                </div>
+              ) : coverImage ? (
+                <div>
+                  <div className="relative h-36 w-full bg-[#121212] overflow-hidden">
+                    <img
+                      src={coverImage}
+                      alt="Cover preview"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="px-3.5 py-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 truncate">
+                      Cover attached
+                    </span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="px-2.5 py-1 rounded-full border border-white/15 text-[10px] font-mono uppercase tracking-wider text-zinc-200 hover:bg-white hover:text-black transition-colors inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <RefreshCw className="w-3 h-3" />
+                        <span>Replace</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCoverImage('');
+                          setImageError(null);
+                        }}
+                        className="px-2.5 py-1 rounded-full border border-white/10 text-[10px] font-mono uppercase tracking-wider text-zinc-400 hover:text-red-400 hover:border-red-500/40 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                        <span>Remove</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-full py-6 px-4 flex flex-col items-center justify-center text-center gap-2 cursor-pointer"
+                >
+                  <div className="w-9 h-9 rounded-full bg-[#121212] border border-white/10 flex items-center justify-center text-[#E5D5C5]">
+                    <ImagePlus className="w-4 h-4" />
+                  </div>
+                  <div className="text-xs text-zinc-200 font-light">
+                    Drop cover image or{' '}
+                    <span className="text-[#E5D5C5] underline underline-offset-4">
+                      browse file
+                    </span>
+                  </div>
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+                    JPG, PNG, WebP • Max 5MB
+                  </div>
+                </button>
+              )}
+            </div>
+
+            {imageError && (
+              <p className="mt-2 text-xs text-red-400 font-light">{imageError}</p>
+            )}
           </div>
 
           <label className="flex items-center justify-between p-3.5 rounded-xl bg-[#060606] border border-white/10 cursor-pointer">

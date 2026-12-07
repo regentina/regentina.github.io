@@ -643,3 +643,82 @@ export async function deleteComment(commentId: string): Promise<void> {
 
   writeLocalComments(readLocalComments().filter((c) => c.id !== commentId));
 }
+
+// ----------------------------------------------------------------------------
+// Cover Image Upload (Supabase Storage bucket: "article-images")
+// ----------------------------------------------------------------------------
+const ALLOWED_IMAGE_MIME_TYPES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+]);
+
+const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+
+export async function uploadArticleCoverImage(file: File): Promise<string> {
+  if (!ALLOWED_IMAGE_MIME_TYPES.has(file.type)) {
+    throw new Error('Unsupported file format. Please upload a JPG, PNG, or WebP image.');
+  }
+
+  if (file.size > MAX_IMAGE_SIZE_BYTES) {
+    throw new Error('Image file is too large. Maximum allowed size is 5 MB.');
+  }
+
+  if (isSupabaseConfigured && supabase) {
+    const ext =
+      file.type === 'image/png'
+        ? 'png'
+        : file.type === 'image/webp'
+        ? 'webp'
+        : 'jpg';
+    const baseName = file.name
+      .replace(/\.[^/.]+$/, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 40) || 'cover';
+    const uniqueSuffix =
+      typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID().slice(0, 8)
+        : Math.random().toString(36).slice(2, 10);
+    const filePath = `covers/${Date.now()}-${baseName}-${uniqueSuffix}.${ext}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('article-images')
+      .upload(filePath, file, {
+        cacheControl: '3600',
+        upsert: false,
+        contentType: file.type,
+      });
+
+    if (uploadError) {
+      throw new Error(
+        `Upload failed: ${uploadError.message}. Ensure the public "article-images" bucket and Storage policies exist in Supabase.`
+      );
+    }
+
+    const { data } = supabase.storage
+      .from('article-images')
+      .getPublicUrl(filePath);
+
+    if (!data?.publicUrl) {
+      throw new Error('Image uploaded, but failed to retrieve public URL.');
+    }
+
+    return data.publicUrl;
+  }
+
+  // Local Preview Mode fallback
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        resolve(reader.result);
+      } else {
+        reject(new Error('Failed to read image file.'));
+      }
+    };
+    reader.onerror = () => reject(new Error('Failed to read image file.'));
+    reader.readAsDataURL(file);
+  });
+}

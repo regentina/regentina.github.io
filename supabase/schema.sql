@@ -325,3 +325,37 @@ end;
 $$;
 
 grant execute on function public.toggle_article_like(uuid, text) to anon, authenticated;
+
+-- 8. Supabase Storage Bucket & Policies for Article Cover Images
+insert into storage.buckets (id, name, public)
+values ('article-images', 'article-images', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "Public can view article images" on storage.objects;
+create policy "Public can view article images"
+  on storage.objects
+  for select
+  to public
+  using (bucket_id = 'article-images');
+
+drop policy if exists "Authenticated admin can upload article images" on storage.objects;
+create policy "Authenticated admin can upload article images"
+  on storage.objects
+  for insert
+  to authenticated
+  with check (bucket_id = 'article-images');
+
+drop policy if exists "Authenticated admin can update article images" on storage.objects;
+create policy "Authenticated admin can update article images"
+  on storage.objects
+  for update
+  to authenticated
+  using (bucket_id = 'article-images')
+  with check (bucket_id = 'article-images');
+
+drop policy if exists "Authenticated admin can delete article images" on storage.objects;
+create policy "Authenticated admin can delete article images"
+  on storage.objects
+  for delete
+  to authenticated
+  using (bucket_id = 'article-images');

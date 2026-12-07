@@ -147,7 +147,23 @@ create index if not exists idx_page_visits_path
 create index if not exists idx_page_visits_article_id
   on public.page_visits (article_id);
 
--- 6. Enable Row Level Security (RLS)
+-- 6. Grants + Row Level Security (RLS)
+grant usage on schema public to anon, authenticated;
+
+grant select on public.categories to anon;
+grant all on public.categories to authenticated;
+
+grant select on public.articles to anon;
+grant all on public.articles to authenticated;
+
+grant select on public.article_likes to anon, authenticated;
+
+grant select, insert on public.article_comments to anon;
+grant all on public.article_comments to authenticated;
+
+grant insert on public.page_visits to anon, authenticated;
+grant select on public.page_visits to authenticated;
+
 alter table public.categories enable row level security;
 alter table public.articles enable row level security;
 alter table public.article_likes enable row level security;
